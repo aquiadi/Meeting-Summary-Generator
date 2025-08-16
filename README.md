@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Meeting Summary Generator
 
-## Getting Started
+A simple web app that takes your messy meeting notes and turns them into clean, shareable summaries using AI.
 
-First, run the development server:
+## What it does
 
+Upload a text file with your meeting transcript, tell the AI what kind of summary you want, and get back a polished summary you can edit and email to your team.
+
+## Getting started
+
+### You'll need
+- Node.js (version 18 or higher)
+- A Groq API key (free at [console.groq.com](https://console.groq.com))
+
+### Setup
+1. Clone this repo and install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Create a `.env.local` file in the root folder:
+```
+GROQ_API_KEY=your_api_key_here
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Start the app:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000) and you're ready to go.
 
-## Learn More
+## How to use it
 
-To learn more about Next.js, take a look at the following resources:
+### 1. Upload your meeting notes
+Click the upload area and select a text file (.txt, .doc, or .docx) containing your meeting transcript or notes. You'll see a preview of what was uploaded.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 2. Tell it what you want
+In the prompt box, describe the kind of summary you're looking for. Some examples:
+- "Create bullet points with action items"
+- "Write a brief executive summary"
+- "List the key decisions made"
+- "Summarize this for someone who wasn't in the meeting"
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Press Enter or click "Generate Summary" when ready.
 
-## Deploy on Vercel
+### 3. Edit and share
+The AI will generate a summary that you can edit directly in the text box. When you're happy with it, click "Send via Email" to open your email app with the summary ready to send.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Tips
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Better transcripts = better summaries**: The cleaner your input, the better the output
+- **Be specific in your prompts**: Instead of "summarize this," try "create 3 bullet points focusing on budget decisions"
+- **The summary is fully editable**: Feel free to add context, fix mistakes, or reorganize
+- **Works with any text file**: Meeting notes, call transcripts, interview notes, etc.
+
+## What's included
+
+- File upload with preview
+- AI-powered summarization using Groq's Llama 3 model
+- Editable text output
+- Direct email integration
+- Clean, minimal interface
+
+## Troubleshooting
+
+**"Failed to generate summary"**
+- Check that your Groq API key is correct in `.env.local`
+- Make sure you have both a file uploaded and a prompt entered
+
+**Email button not working**
+- The app uses your system's default email client
+- Make sure you have an email app configured (Gmail, Outlook, Apple Mail, etc.)
+
+**File won't upload**
+- Only .txt, .doc, and .docx files are supported
+- Try saving your file as plain text (.txt) if you're having issues
+
+## Built with
+
+- Next.js 14 (React framework)
+- Groq SDK (AI integration)
+- Tailwind CSS (styling)
+
+That's it. No complicated setup, no user accounts, just upload → prompt → summary → email.
